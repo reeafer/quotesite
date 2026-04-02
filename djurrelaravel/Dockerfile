@@ -1,8 +1,8 @@
 FROM php:8.5-cli
 
-RUN apt-get iupdate && apt-get install -y \
+RUN apt-get update && apt-get install -y \
     git curl zip unzip libpq-dev nodejs npm \
-    && docker-php-ext-nstall pdo pdo_pgsql
+    && docker-php-ext-install pdo pdo_pgsql
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 

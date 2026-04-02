@@ -22,6 +22,16 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+            - vendor/
+        - action: rebuild
+          path: package.json
 
   adminer:
     image: adminer
